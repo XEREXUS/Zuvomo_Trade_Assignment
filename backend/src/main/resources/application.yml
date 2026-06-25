@@ -1,0 +1,28 @@
+spring:
+  application:
+    name: trading-signal-tracker
+  datasource:
+    url: ${SPRING_DATASOURCE_URL:jdbc:postgresql://localhost:5432/zuvomo_trading}
+    username: ${SPRING_DATASOURCE_USERNAME:zuvomo}
+    password: ${SPRING_DATASOURCE_PASSWORD:zuvomo}
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    open-in-view: false
+  flyway:
+    enabled: true
+
+server:
+  port: ${SERVER_PORT:8080}
+
+binance:
+  base-url: ${BINANCE_BASE_URL:https://api.binance.com}
+
+app:
+  cors:
+    allowed-origins: ${APP_CORS_ALLOWED_ORIGINS:http://localhost:5173,http://127.0.0.1:5173}
+  signal-evaluation-delay-ms: ${SIGNAL_EVALUATION_DELAY_MS:30000}
+
+springdoc:
+  swagger-ui:
+    path: /swagger-ui.html

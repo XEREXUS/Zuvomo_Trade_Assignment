@@ -1,0 +1,155 @@
+ Trading  Signal  Tracking  Application  
+Submission  Deadline:  24  Hours  
+Objective  
+The  purpose  of  this  assignment  is  to  evaluate  your  ability  to:  
+●  Design  and  build  a  backend  application  using  Java  and  Spring  Boot  ●  Implement  structured  business  logic  ●  Integrate  with  external  APIs  (Binance)  ●  Handle  time-based  conditions  and  state  transitions  ●  Structure  clean,  maintainable  code  ●  Design  a  proper  database  schema  ●  Write  unit  tests  for  business  logic  ●  Think  beyond  basic  CRUD  functionality  
+This  task  simulates  a  simplified  real-world  trading  signal  tracking  system.  
+ 
+Functional  Requirements  
+Build  a  backend  application  that  allows  users  to:  
+●  Create  trading  signals  ●  Track  them  using  Binance  public  APIs  ●  Automatically  evaluate  signal  status  ●  Handle  expiry  logic  ●  Persist  signal  state  consistently  
+ 
+Trading  Signal  Creation  
+Each  signal  should  contain:  
+
+
+●  Trading  Pair  (BTCUSDT,  ETHUSDT,  etc.)  ●  Direction  (BUY  or  SELL)  ●  Entry  Price  ●  Stop  Loss  ●  Target  Price  ●  Entry  Date  &  Time  ●  Expiry  Date  &  Time  
+ 
+Validation  Rules  
+BUY  Signals  
+●  Stop  Loss  <  Entry  Price  ●  Target  Price  >  Entry  Price  
+SELL  Signals  
+●  Stop  Loss  >  Entry  Price  ●  Target  Price  <  Entry  Price  
+Time  Validation  
+●  Expiry  time  must  be  after  Entry  time  ●  Entry  time  may  be  up  to  24  hours  in  the  past  ●  Invalid  requests  must  return  proper  HTTP  400  responses  
+Use  Jakarta  Bean  Validation  whenever  possible.  
+ 
+Database  Requirements  
+Each  signal  should  store:  
+●  id  ●  symbol  ●  direction  ●  entry_price  ●  stop_loss  ●  target_price  ●  entry_time  ●  expiry_time  ●  created_at  
+
+●  status  
+Status  values:  
+●  OPEN  ●  TARGET_HIT  ●  STOPLOSS_HIT  ●  EXPIRED  
+Additional  field:  
+●  realized_roi  (nullable)  
+Use  proper  SQL  types  and  constraints.  
+ 
+Live  Price  Integration  
+Fetch  live  prices  from  Binance  Public  API.  
+Example:  
+https://api.binance.com/api/v3/ticker/price?symbol=BTCUSDT 
+No  API  key  is  required.  
+You  may  use:  
+●  RestClient  ●  WebClient  
+ 
+Signal  Status  Logic  
+Signal  status  must  update  dynamically  based  on  current  price.  
+BUY  
+●  price  ≥  target_price  →  TARGET_HIT  ●  price  ≤  stop_loss  →  STOPLOSS_HIT  
+SELL  
+●  price  ≤  target_price  →  TARGET_HIT  ●  price  ≥  stop_loss  →  STOPLOSS_HIT  
+
+Once  a  signal  reaches  TARGET_HIT  or  STOPLOSS_HIT,  the  state  should  remain  final.  
+ 
+Expiry  Rule  
+If:  
+Current  time  >  expiry_time  
+and  
+No  target  or  stop  loss  has  been  hit,  
+then:  
+status  =  EXPIRED  
+Expired  signals  must  never  transition  again.  
+ 
+ROI  Calculation  
+BUY  
+ROI  =  (Current  Price  −  Entry  Price)  /  Entry  Price  ×  100  
+SELL  
+ROI  =  (Entry  Price  −  Current  Price)  /  Entry  Price  ×  100  
+Return  ROI  with  two  decimal  precision.  
+ 
+Technical  Stack  
+Required  
+Backend  
+●  Java  17+  ●  Spring  Boot  3  
+
+●  Spring  MVC  ●  Spring  Data  JPA  /  Hibernate  ●  PostgreSQL  ●  Maven  
+Testing  
+●  JUnit  5  ●  Mockito  
+API  Documentation  
+●  Swagger  /  OpenAPI  (springdoc-openapi)  
+Version  Control  
+●  Git  
+ 
+Optional  Bonus  
+Candidates  may  additionally  use:  
+●  Spring  Security  with  JWT  ●  Redis  caching  ●  Docker  and  Docker  Compose  ●  Flyway  migrations  ●  Spring  Scheduler  (@Scheduled)  ●  WebClient  ●  GitHub  Actions  
+These  are  not  required  but  are  considered  a  plus.  
+ 
+Code  Structure  Expectations  
+We  expect:  
+●  Layered  architecture  ●  Clear  separation  of  concerns  ●  Controllers  ●  Services  ●  Repositories  ●  Entities  
+
+●  DTOs  ●  Global  exception  handling  ●  Validation  layer  ●  Clean  naming  conventions  
+Avoid  placing  all  business  logic  in  one  file.  
+ 
+Edge  Cases  
+Your  system  must  guarantee:  
+●  TARGET_HIT  is  final  ●  STOPLOSS_HIT  is  final  ●  EXPIRED  signals  never  change  later  ●  BUY  and  SELL  logic  behave  correctly  ●  Historical  validation  allows  entry  times  up  to  24  hours  in  the  past  ●  Signal  state  remains  consistent  and  persistent  
+ 
+API  Requirements  
+Minimum  endpoints:  
+Create  Signal  
+POST  /api/signals  
+Get  All  Signals  
+GET  /api/signals  
+Get  Signal  By  ID  
+GET  /api/signals/{id}  
+Delete  Signal  
+DELETE  /api/signals/{id}  
+Optional  
+GET  /api/signals/{id}/status  
+
+ 
+Testing  Requirements  
+Write  unit  tests  for:  
+Validation  Logic  
+●  BUY  validation  ●  SELL  validation  ●  Time  validation  
+Status  Logic  
+●  TARGET_HIT  ●  STOPLOSS_HIT  ●  EXPIRED  
+ROI  Calculation  
+●  BUY  ROI  ●  SELL  ROI  
+Mock  external  dependencies  where  appropriate.  
+ 
+Submission  Requirements  
+Submit:  
+GitHub  Repository  
+The  project  must  build  and  run  locally.  
+README  
+Include:  
+Setup  Instructions  
+How  to  run  the  application.  
+Database  Setup  
+PostgreSQL  configuration  steps.  
+
+API  Documentation  
+Swagger  endpoint  or  Postman  collection.  
+Architecture  Explanation  
+A  one-page  overview  describing:  
+●  Project  structure  ●  Business  logic  flow  ●  External  API  integration  
+Loom  Video  (Maximum  5  Minutes)  
+Explain:  
+●  Project  structure  ●  Business  logic  ●  Status  evaluation  flow  ●  Binance  integration  
+ 
+Evaluation  Criteria  
+We  will  evaluate:  
+●  Code  structure  ●  Correct  business  logic  ●  Validation  quality  ●  Time  handling  ●  REST  API  design  ●  Database  schema  quality  ●  Test  coverage  ●  Error  handling  ●  Scalability  thinking  
+Avoid  "vibe  coding."  We  value  correctness  and  maintainability  over  excessive  abstractions.  
+ 
+Important  Notes  
+●  Time  limit:  24  hours  ●  Expected  effort:  6–10  hours  ●  Over-engineering  is  unnecessary  
+
+●  Focus  on  correctness  and  clean  code  ●  The  application  must  run  locally  
+Historical  Validation  
+Users  are  allowed  to  set  an  Entry  Time  up  to  24  hours  in  the  past.  
+ 
