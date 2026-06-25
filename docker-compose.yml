@@ -1,17 +1,17 @@
 services:
   postgres:
     image: postgres:16-alpine
-    container_name: zuvomo-trading-postgres
+    container_name: trading-signal-tracker-postgres
     environment:
-      POSTGRES_DB: zuvomo_trading
-      POSTGRES_USER: zuvomo
-      POSTGRES_PASSWORD: zuvomo
+      POSTGRES_DB: trading_signal_tracker
+      POSTGRES_USER: trading_signal_tracker
+      POSTGRES_PASSWORD: trading_signal_tracker
     ports:
       - "5432:5432"
     volumes:
       - postgres_data:/var/lib/postgresql/data
     healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U zuvomo -d zuvomo_trading"]
+      test: ["CMD-SHELL", "pg_isready -U trading_signal_tracker -d trading_signal_tracker"]
       interval: 5s
       timeout: 5s
       retries: 10

@@ -1,12 +1,12 @@
-# Zuvomo Trading Signal Tracker
+# Trading Signal Tracker
 
-Full-stack implementation of the Zuvomo backend assignment PDF. The backend is Java 17 + Spring Boot 3 with PostgreSQL persistence, Flyway migrations, Binance public price integration, validation, status evaluation, ROI calculation, Swagger/OpenAPI, scheduler support, and unit tests. The frontend is a Vite + React signal desk for creating, refreshing, tracking, and deleting signals.
+Full-stack implementation of the the backend assignment PDF. The backend is Java 17 + Spring Boot 3 with PostgreSQL persistence, Flyway migrations, Binance public price integration, validation, status evaluation, ROI calculation, Swagger/OpenAPI, scheduler support, and unit tests. The frontend is a Vite + React signal desk for creating, refreshing, tracking, and deleting signals.
 
 ## Project Structure
 
 ```text
 backend/
-  src/main/java/com/zuvomo/trading/
+  src/main/java/com/tradingsignaltracker/trading/
     binance/       Binance public API client
     config/        app configuration and properties
     controller/    REST endpoints
@@ -42,10 +42,10 @@ docker compose up -d postgres
 Default connection:
 
 ```text
-Database: zuvomo_trading
-User: zuvomo
-Password: zuvomo
-JDBC URL: jdbc:postgresql://localhost:5432/zuvomo_trading
+Database: trading_signal_tracker
+User: trading_signal_tracker
+Password: trading_signal_tracker
+JDBC URL: jdbc:postgresql://localhost:5432/trading_signal_tracker
 ```
 
 Flyway creates the `trading_signals` table automatically when the backend starts.

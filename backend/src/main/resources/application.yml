@@ -2,9 +2,9 @@ spring:
   application:
     name: trading-signal-tracker
   datasource:
-    url: ${SPRING_DATASOURCE_URL:jdbc:postgresql://localhost:5432/zuvomo_trading}
-    username: ${SPRING_DATASOURCE_USERNAME:zuvomo}
-    password: ${SPRING_DATASOURCE_PASSWORD:zuvomo}
+    url: ${SPRING_DATASOURCE_URL:jdbc:postgresql://localhost:5432/trading_signal_tracker}
+    username: ${SPRING_DATASOURCE_USERNAME:trading_signal_tracker}
+    password: ${SPRING_DATASOURCE_PASSWORD:trading_signal_tracker}
   jpa:
     hibernate:
       ddl-auto: validate

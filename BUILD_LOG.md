@@ -1,4 +1,4 @@
-# Zuvomo Trading Signal Assignment Build Log
+# Trading Signal Tracker Build Log
 
 ## Current State
 - Status: Complete
@@ -30,6 +30,8 @@
 - Started backend with `backend\mvnw.cmd spring-boot:run -Dspring-boot.run.profiles=dev`; `GET /api/signals` returned HTTP 200.
 - Runtime checked signal create/fetch: `POST /api/signals` created a BTCUSDT signal and `GET /api/signals` returned it with live status evaluation applied.
 - Runtime checked CORS preflight from `http://127.0.0.1:5173`; backend returned `Access-Control-Allow-Origin: http://127.0.0.1:5173`.
+- Removed the previous assignment/client name from project branding, package names, database defaults, Docker defaults, frontend metadata, and documentation. Project is now named Trading Signal Tracker.
+- Re-verified after rename with `backend\mvnw.cmd package`, `frontend npm run lint`, and `frontend npm run build`; all passed.
 
 ## Errors Fixed
 - PDF extraction printed a Windows code-page `UnicodeEncodeError` when writing bullet characters to terminal. The extracted file itself was written successfully and is read with UTF-8.
